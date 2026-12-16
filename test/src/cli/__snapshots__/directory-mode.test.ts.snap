@@ -212,9 +212,9 @@ Snapshot:
 File structure
  1`] = `
 [
-  "<models-dir>/directory-mode/v31.0.0-alpha-1.json",
-  "<models-dir>/directory-mode/v30.0.0.json",
   "<models-dir>/directory-mode/document-model.json",
+  "<models-dir>/directory-mode/v30.0.0.json",
+  "<models-dir>/directory-mode/v31.0.0-alpha-1.json",
 ]
 `;
 
@@ -234,11 +234,11 @@ Standard output
 
 Migrating all page models in directory target/temp/directory-mode
 
-Reading target/temp/directory-mode/v31.0.0-alpha-1.json
-Migrated model target/temp/directory-mode/v31.0.0-alpha-1.json successfully
-
 Reading target/temp/directory-mode/v30.0.0.json
 Migrated model target/temp/directory-mode/v30.0.0.json successfully
+
+Reading target/temp/directory-mode/v31.0.0-alpha-1.json
+Migrated model target/temp/directory-mode/v31.0.0-alpha-1.json successfully
 
 
 Migration Summary
@@ -460,9 +460,9 @@ Snapshot:
 File structure
  1`] = `
 [
-  "<models-dir>/directory-mode/v31.0.0-alpha-1.json",
-  "<models-dir>/directory-mode/v30.0.0.json",
   "<models-dir>/directory-mode/document-model.json",
+  "<models-dir>/directory-mode/v30.0.0.json",
+  "<models-dir>/directory-mode/v31.0.0-alpha-1.json",
 ]
 `;
 
@@ -481,13 +481,8 @@ Standard output
 ---------------------
 
 Migrating all page models in directory target/temp/directory-mode
-
-Reading target/temp/directory-mode/v31.0.0-alpha-1.json
-<color.blue>Page model found with version 31.0.0-alpha.1.</color>
-<color.blue>Migrating to version 31.0.0-alpha.2</color>
-<color.blue>Migrating to version 31.0.0</color>
-<color.blue>Migrating to version 32.0.0</color>
-Migrated model target/temp/directory-mode/v31.0.0-alpha-1.json successfully
+<color.blue></color>
+<color.blue>Ignore target/temp/directory-mode/document-model.json because it is not a(n) page model file</color>
 
 Reading target/temp/directory-mode/v30.0.0.json
 <color.blue>Page model found with version 30.0.0.</color>
@@ -496,8 +491,13 @@ Reading target/temp/directory-mode/v30.0.0.json
 <color.blue>Migrating to version 31.0.0</color>
 <color.blue>Migrating to version 32.0.0</color>
 Migrated model target/temp/directory-mode/v30.0.0.json successfully
-<color.blue></color>
-<color.blue>Ignore target/temp/directory-mode/document-model.json because it is not a(n) page model file</color>
+
+Reading target/temp/directory-mode/v31.0.0-alpha-1.json
+<color.blue>Page model found with version 31.0.0-alpha.1.</color>
+<color.blue>Migrating to version 31.0.0-alpha.2</color>
+<color.blue>Migrating to version 31.0.0</color>
+<color.blue>Migrating to version 32.0.0</color>
+Migrated model target/temp/directory-mode/v31.0.0-alpha-1.json successfully
 
 
 Migration Summary

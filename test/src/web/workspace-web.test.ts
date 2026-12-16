@@ -1,34 +1,6 @@
-/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
@@ -108,7 +80,10 @@ describe("workspace", () => {
 		const workspace: Workspace = {
 			models: [],
 			resources: [
-				{ path: "existing-data.bin", hash: "185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969" }
+				{
+					path: "existing-data.bin",
+					hash: "185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969"
+				}
 			]
 		};
 
@@ -236,7 +211,9 @@ describe("workspace", () => {
 
 	it("should resolve model content and delete source model when flagged", () => {
 		const workspace: Workspace = {
-			models: [{ header: OtherModelTypeDelete.header, path: "models/nested/other-model-type-delete.json" }],
+			models: [
+				{ header: OtherModelTypeDelete.header, path: "models/nested/other-model-type-delete.json" }
+			],
 			resources: [],
 			resolveModel: () => OtherModelTypeDelete
 		};
@@ -247,7 +224,9 @@ describe("workspace", () => {
 		expect(results[0].status).toBe("success");
 
 		if (results[0].status === "success") {
-			expect((results[0].model as any).content.extractedText).toBe("important data to extract and then delete model");
+			expect((results[0].model as any).content.extractedText).toBe(
+				"important data to extract and then delete model"
+			);
 			expect(results[0].deletedModels).toContain("other-model-type-delete");
 		}
 
@@ -264,7 +243,9 @@ describe("workspace", () => {
 		if (results[0].status === "success") {
 			expect(results[0].sideModels).toHaveLength(1);
 			expect(results[0].sideModels?.[0].path).toBe("extracted-model.json");
-			expect((results[0].sideModels?.[0].model as any).content.extractedFromModel).toBe("extract into new model");
+			expect((results[0].sideModels?.[0].model as any).content.extractedFromModel).toBe(
+				"extract into new model"
+			);
 		}
 
 		expect(results).toMatchSnapshot();

@@ -27,42 +27,14 @@ export interface Content {
 `;
 
 exports[`Compile > should emit files in regard of tsconfig > lib/steps/version-30.0.0/model.js 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 export {};
 //# sourceMappingURL=model.js.map"
 `;
 
-exports[`Compile > should emit files in regard of tsconfig > lib/steps/version-30.0.0/model.js.map 1`] = `"{"version":3,"file":"model.js","sourceRoot":"","sources":["../../../src/steps/version-30.0.0/model.ts"],"names":[],"mappings":"AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;GA8BG"}"`;
+exports[`Compile > should emit files in regard of tsconfig > lib/steps/version-30.0.0/model.js.map 1`] = `"{"version":3,"file":"model.js","sourceRoot":"","sources":["../../../src/steps/version-30.0.0/model.ts"],"names":[],"mappings":"AAAA,6DAA6D;AAC7D,uDAAuD;AACvD,iFAAiF"}"`;
 
 exports[`Compile > should emit files in regard of tsconfig > lib/steps/version-30.0.0/schema.json 1`] = `
 "{
@@ -275,17 +247,17 @@ Compiled source files successfully!"
 
 exports[`Compile > should emit files in regard of tsconfig > workspaces 1`] = `
 [
-  "tsconfig.json",
-  "model.ts",
-  "migration-tool.config.json",
-  "src/steps/version-30.0.0/model.ts",
-  "lib/steps/index.js.map",
-  "lib/steps/index.js",
   "lib/steps/index.d.ts",
-  "lib/steps/version-30.0.0/schema.json",
-  "lib/steps/version-30.0.0/model.js.map",
-  "lib/steps/version-30.0.0/model.js",
+  "lib/steps/index.js",
+  "lib/steps/index.js.map",
   "lib/steps/version-30.0.0/model.d.ts",
+  "lib/steps/version-30.0.0/model.js",
+  "lib/steps/version-30.0.0/model.js.map",
+  "lib/steps/version-30.0.0/schema.json",
+  "migration-tool.config.json",
+  "model.ts",
+  "src/steps/version-30.0.0/model.ts",
+  "tsconfig.json",
 ]
 `;
 
@@ -299,37 +271,9 @@ export const MIGRATION_STEPS: MigrationStep[] = [{ version: "31.0.0", schema: Sc
 `;
 
 exports[`Compile > should generate new schema, index file and persist them when enabling persistentSchema > src/steps/version-31.0.0/page-model.ts 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import { Header } from "@com.mgmtp.a12.base/base-model-api";
 
@@ -550,47 +494,19 @@ Generated steps index file successfully!"
 
 exports[`Compile > should generate new schema, index file and persist them when enabling persistentSchema > workspaces 1`] = `
 [
-  "tsconfig.json",
-  "model.ts",
   "migration-tool.config.json",
+  "model.ts",
   "src/steps/index.ts",
-  "src/steps/version-31.0.0/schema.json",
   "src/steps/version-31.0.0/page-model.ts",
+  "src/steps/version-31.0.0/schema.json",
+  "tsconfig.json",
 ]
 `;
 
 exports[`Compile > should not create new schema when passing no-schema > src/steps/version-30.0.0/model.ts 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import { Header } from "@com.mgmtp.a12.base/base-model-api";
 
@@ -606,74 +522,18 @@ export interface Content {
 `;
 
 exports[`Compile > should not create new schema when passing no-schema > src/steps/version-31.0.0/model.ts 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 export * from "../version-31.0.0-pre.2/model.js";
 "
 `;
 
 exports[`Compile > should not create new schema when passing no-schema > src/steps/version-31.0.0-pre.1/model.ts 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import { Header } from "@com.mgmtp.a12.base/base-model-api";
 
@@ -689,37 +549,9 @@ export interface Content {
 `;
 
 exports[`Compile > should not create new schema when passing no-schema > src/steps/version-31.0.0-pre.1/transform.ts 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import { Model as OldModel } from "../version-30.0.0/model.js";
 
@@ -738,37 +570,9 @@ export default function transform(model: OldModel): NewModel {
 `;
 
 exports[`Compile > should not create new schema when passing no-schema > src/steps/version-31.0.0-pre.2/model.ts 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import { Header } from "@com.mgmtp.a12.base/base-model-api";
 
@@ -797,20 +601,20 @@ Compiled source files successfully!"
 
 exports[`Compile > should not create new schema when passing no-schema > workspaces 1`] = `
 [
-  "tsconfig.json",
-  "model.ts",
-  "migration-tool.config.json",
-  "src/steps/version-31.0.0-pre.2/model.ts",
-  "src/steps/version-31.0.0-pre.1/transform.ts",
-  "src/steps/version-31.0.0-pre.1/model.ts",
-  "src/steps/version-31.0.0/model.ts",
-  "src/steps/version-30.0.0/model.ts",
   "lib/steps/index.js",
-  "lib/steps/version-31.0.0-pre.2/model.js",
-  "lib/steps/version-31.0.0-pre.1/transform.js",
-  "lib/steps/version-31.0.0-pre.1/model.js",
-  "lib/steps/version-31.0.0/model.js",
   "lib/steps/version-30.0.0/model.js",
+  "lib/steps/version-31.0.0-pre.1/model.js",
+  "lib/steps/version-31.0.0-pre.1/transform.js",
+  "lib/steps/version-31.0.0-pre.2/model.js",
+  "lib/steps/version-31.0.0/model.js",
+  "migration-tool.config.json",
+  "model.ts",
+  "src/steps/version-30.0.0/model.ts",
+  "src/steps/version-31.0.0-pre.1/model.ts",
+  "src/steps/version-31.0.0-pre.1/transform.ts",
+  "src/steps/version-31.0.0-pre.2/model.ts",
+  "src/steps/version-31.0.0/model.ts",
+  "tsconfig.json",
 ]
 `;
 
@@ -830,37 +634,9 @@ export const MIGRATION_STEPS: MigrationStep[] = [
 `;
 
 exports[`Compile > should persist schema and index files when enabling persistentSchema > src/steps/version-31.0.0/page-model.ts 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import { Header } from "@com.mgmtp.a12.base/base-model-api";
 
@@ -1035,37 +811,9 @@ exports[`Compile > should persist schema and index files when enabling persisten
 `;
 
 exports[`Compile > should persist schema and index files when enabling persistentSchema > src/steps/version-32.0.0/page-model.ts 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import { Header } from "@com.mgmtp.a12.base/base-model-api";
 
@@ -1291,14 +1039,14 @@ Generated steps index file successfully!"
 
 exports[`Compile > should persist schema and index files when enabling persistentSchema > workspaces 1`] = `
 [
-  "tsconfig.json",
-  "model.ts",
   "migration-tool.config.json",
+  "model.ts",
   "src/steps/index.ts",
-  "src/steps/version-32.0.0/schema.json",
-  "src/steps/version-32.0.0/page-model.ts",
-  "src/steps/version-31.0.0/schema.json",
   "src/steps/version-31.0.0/page-model.ts",
+  "src/steps/version-31.0.0/schema.json",
+  "src/steps/version-32.0.0/page-model.ts",
+  "src/steps/version-32.0.0/schema.json",
+  "tsconfig.json",
 ]
 `;
 
@@ -1318,37 +1066,9 @@ export const MIGRATION_STEPS = [
 `;
 
 exports[`Compile > should work with basic case > lib/steps/version-30.0.0/model.js 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 export {};
 "
 `;
@@ -1550,37 +1270,9 @@ exports[`Compile > should work with basic case > lib/steps/version-30.0.0/schema
 `;
 
 exports[`Compile > should work with basic case > lib/steps/version-31.0.0/model.js 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 export * from "../version-31.0.0-pre.2/model.js";
 "
 `;
@@ -1792,37 +1484,9 @@ exports[`Compile > should work with basic case > lib/steps/version-31.0.0/schema
 `;
 
 exports[`Compile > should work with basic case > lib/steps/version-31.0.0-pre.1/model.js 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 export {};
 "
 `;
@@ -2028,37 +1692,9 @@ exports[`Compile > should work with basic case > lib/steps/version-31.0.0-pre.1/
 `;
 
 exports[`Compile > should work with basic case > lib/steps/version-31.0.0-pre.1/transform.js 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 export default function transform(model) {
     return {
         ...model,
@@ -2072,37 +1708,9 @@ export default function transform(model) {
 `;
 
 exports[`Compile > should work with basic case > lib/steps/version-31.0.0-pre.2/model.js 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 export {};
 "
 `;
@@ -2331,24 +1939,24 @@ Compiled source files successfully!"
 
 exports[`Compile > should work with basic case > workspaces 1`] = `
 [
-  "tsconfig.json",
-  "model.ts",
-  "migration-tool.config.json",
-  "src/steps/version-31.0.0-pre.2/model.ts",
-  "src/steps/version-31.0.0-pre.1/transform.ts",
-  "src/steps/version-31.0.0-pre.1/model.ts",
-  "src/steps/version-31.0.0/model.ts",
-  "src/steps/version-30.0.0/model.ts",
   "lib/steps/index.js",
-  "lib/steps/version-31.0.0-pre.2/schema.json",
-  "lib/steps/version-31.0.0-pre.2/model.js",
-  "lib/steps/version-31.0.0-pre.1/transform.js",
-  "lib/steps/version-31.0.0-pre.1/schema.json",
-  "lib/steps/version-31.0.0-pre.1/model.js",
-  "lib/steps/version-31.0.0/schema.json",
-  "lib/steps/version-31.0.0/model.js",
-  "lib/steps/version-30.0.0/schema.json",
   "lib/steps/version-30.0.0/model.js",
+  "lib/steps/version-30.0.0/schema.json",
+  "lib/steps/version-31.0.0-pre.1/model.js",
+  "lib/steps/version-31.0.0-pre.1/schema.json",
+  "lib/steps/version-31.0.0-pre.1/transform.js",
+  "lib/steps/version-31.0.0-pre.2/model.js",
+  "lib/steps/version-31.0.0-pre.2/schema.json",
+  "lib/steps/version-31.0.0/model.js",
+  "lib/steps/version-31.0.0/schema.json",
+  "migration-tool.config.json",
+  "model.ts",
+  "src/steps/version-30.0.0/model.ts",
+  "src/steps/version-31.0.0-pre.1/model.ts",
+  "src/steps/version-31.0.0-pre.1/transform.ts",
+  "src/steps/version-31.0.0-pre.2/model.ts",
+  "src/steps/version-31.0.0/model.ts",
+  "tsconfig.json",
 ]
 `;
 
@@ -2369,37 +1977,9 @@ export const MIGRATION_STEPS = [
 `;
 
 exports[`Compile > should work with model interface mapping > lib/steps/version-30.0.0/model.js 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 export {};
 "
 `;
@@ -2601,37 +2181,9 @@ exports[`Compile > should work with model interface mapping > lib/steps/version-
 `;
 
 exports[`Compile > should work with model interface mapping > lib/steps/version-30.1.0/model.js 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 export {};
 "
 `;
@@ -2842,37 +2394,9 @@ exports[`Compile > should work with model interface mapping > lib/steps/version-
 `;
 
 exports[`Compile > should work with model interface mapping > lib/steps/version-30.1.0-pre.1/model.js 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 export {};
 "
 `;
@@ -3077,37 +2601,9 @@ exports[`Compile > should work with model interface mapping > lib/steps/version-
 `;
 
 exports[`Compile > should work with model interface mapping > lib/steps/version-30.1.0-pre.2/model.js 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 export {};
 "
 `;
@@ -3315,37 +2811,9 @@ exports[`Compile > should work with model interface mapping > lib/steps/version-
 `;
 
 exports[`Compile > should work with model interface mapping > lib/steps/version-30.1.0-pre.3/model.js 1`] = `
-"/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+"// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 export {};
 "
 `;
@@ -3574,24 +3042,24 @@ Compiled source files successfully!"
 
 exports[`Compile > should work with model interface mapping > workspaces 1`] = `
 [
-  "tsconfig.json",
-  "model.ts",
-  "migration-tool.config.json",
-  "src/steps/version-30.1.0-pre.3/model.ts",
-  "src/steps/version-30.1.0-pre.2/model.ts",
-  "src/steps/version-30.1.0-pre.1/model.ts",
-  "src/steps/version-30.1.0/model.ts",
-  "src/steps/version-30.0.0/model.ts",
   "lib/steps/index.js",
-  "lib/steps/version-30.1.0-pre.3/schema.json",
-  "lib/steps/version-30.1.0-pre.3/model.js",
-  "lib/steps/version-30.1.0-pre.2/schema.json",
-  "lib/steps/version-30.1.0-pre.2/model.js",
-  "lib/steps/version-30.1.0-pre.1/schema.json",
-  "lib/steps/version-30.1.0-pre.1/model.js",
-  "lib/steps/version-30.1.0/schema.json",
-  "lib/steps/version-30.1.0/model.js",
-  "lib/steps/version-30.0.0/schema.json",
   "lib/steps/version-30.0.0/model.js",
+  "lib/steps/version-30.0.0/schema.json",
+  "lib/steps/version-30.1.0-pre.1/model.js",
+  "lib/steps/version-30.1.0-pre.1/schema.json",
+  "lib/steps/version-30.1.0-pre.2/model.js",
+  "lib/steps/version-30.1.0-pre.2/schema.json",
+  "lib/steps/version-30.1.0-pre.3/model.js",
+  "lib/steps/version-30.1.0-pre.3/schema.json",
+  "lib/steps/version-30.1.0/model.js",
+  "lib/steps/version-30.1.0/schema.json",
+  "migration-tool.config.json",
+  "model.ts",
+  "src/steps/version-30.0.0/model.ts",
+  "src/steps/version-30.1.0-pre.1/model.ts",
+  "src/steps/version-30.1.0-pre.2/model.ts",
+  "src/steps/version-30.1.0-pre.3/model.ts",
+  "src/steps/version-30.1.0/model.ts",
+  "tsconfig.json",
 ]
 `;

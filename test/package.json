@@ -1,7 +1,7 @@
 {
 	"name": "@com.mgmtp.a12.migrationtool/migrationtool-test",
 	"private": true,
-	"version": "3.0.2",
+	"version": "3.2.0",
 	"type": "module",
 	"description": "Migration Tool test",
 	"author": "mgm technology partners",
@@ -9,7 +9,7 @@
 	"scripts": {
 		"clean": "rimraf target",
 		"start": "tsc --watch",
-		"test": "pnpm --sequential \"/^test:.*/\"",
+		"test": "pnpm run --sequential \"/^test:.*/\"",
 		"test:unit": "vitest",
 		"pretest:e2e": "playwright install chromium",
 		"test:e2e": "playwright test",
@@ -26,7 +26,6 @@
 		"@types/node": "catalog:",
 		"execa": "catalog:",
 		"fs-extra": "catalog:",
-		"glob": "catalog:",
 		"rimraf": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:",

@@ -1,0 +1,63 @@
+version: 2
+include:
+  - "specs/**/*.md"
+presets:
+  cli-run:
+    - core/src/cli/internal/process.ts
+    - core/src/cli/internal/cli-workspace.ts
+files:
+  specs/04-terms.md:
+    dependencies:
+      - core/src/types.ts
+      - core/src/core/internal/default-model-attribute-accessor.ts
+  specs/05-entities.md:
+    dependencies:
+      - core/src/types.ts
+      - core/src/core/internal/default-model-attribute-accessor.ts
+      - core/src/core/internal/workspace-utils.ts
+  specs/06-configuration.md:
+    dependencies:
+      - core/src/cli/internal/create-migration-cli.ts
+      - core/src/cli/internal/load-user-config.ts
+      - core/src/core/internal/migration-utils.ts
+  specs/07-version-selection.md:
+    dependencies:
+      - core/src/core/internal/model-utils.ts
+      - core/src/core/internal/migrate.ts
+      - core/src/core/internal/migration-utils.ts
+  specs/08-step-context.md:
+    dependencies:
+      - core/src/core/internal/migration-step-context.ts
+      - core/src/core/internal/workspace-utils.ts
+  specs/09-workspace-detection.md:
+    use: [cli-run]
+    dependencies:
+      - core/src/cli/internal/create-migration-cli.ts
+  specs/10-workspace-changes.md:
+    use: [cli-run]
+    dependencies:
+      - core/src/core/internal/migration-step-context.ts
+  specs/11-commit.md:
+    use: [cli-run]
+    dependencies:
+      - core/src/core/internal/migration-result.ts
+  specs/12-command-line.md:
+    use: [cli-run]
+    dependencies:
+      - core/src/cli/internal/create-migration-cli.ts
+  specs/13-exit-codes.md:
+    use: [cli-run]
+    dependencies:
+      - core/src/cli/internal/create-migration-cli.ts
+  specs/14-output.md:
+    dependencies:
+      - core/src/core/internal/migration-result.ts
+      - core/src/cli/internal/create-migration-cli.ts
+      - core/src/web/internal/create-migration-tool.ts
+  specs/15-web-api.md:
+    dependencies:
+      - core/src/web/internal/create-migration-tool.ts
+      - core/src/types.ts
+  specs/16-compatibility.md:
+    dependencies:
+      - core/src/types.ts

@@ -1,42 +1,12 @@
-/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import * as Fs from "node:fs/promises";
-import * as Os from "node:os";
 import * as Path from "node:path";
 import * as Process from "node:process";
 
 import betterAjvErrors from "better-ajv-errors";
-import { glob } from "glob";
 import JSON5 from "json5";
 
 import {
@@ -46,7 +16,7 @@ import {
 	migrateModel
 } from "../../core/shared.js";
 
-import { toRelativePath } from "./cli-utils.js";
+import { listFiles, toRelativePath } from "./cli-utils.js";
 import { CLIWorkspace } from "./cli-workspace.js";
 import type { CLIMigrationParameters } from "./types.js";
 
@@ -65,7 +35,9 @@ const cliMessageResolver: MessageResolver = {
 				const { schema, model, errors } = result.details;
 				const errorMessages = betterAjvErrors(schema, model, errors, { format: "js", indent: 2 });
 
-				message += "\n" + errorMessages.map((errorMessage) => JSON.stringify(errorMessage, null, 2)).join("\n");
+				message +=
+					"\n" +
+					errorMessages.map(errorMessage => JSON.stringify(errorMessage, null, 2)).join("\n");
 			}
 		}
 
@@ -107,8 +79,12 @@ export async function migrateCLI(params: CLIMigrationParameters): Promise<void> 
 	// Scan workspace if --workspace or --resources flag is provided
 	let workspace: CLIWorkspace | undefined;
 	if (parameters.enabledWorkspace && (parameters.workspace || parameters.resources)) {
-		const workspacePath = parameters.workspace ? Path.resolve(cwd, parameters.workspace) : undefined;
-		const resourcesPath = parameters.resources ? Path.resolve(cwd, parameters.resources) : workspacePath;
+		const workspacePath = parameters.workspace
+			? Path.resolve(cwd, parameters.workspace)
+			: undefined;
+		const resourcesPath = parameters.resources
+			? Path.resolve(cwd, parameters.resources)
+			: workspacePath;
 		const activeRootPath = workspacePath ?? resourcesPath ?? cwd;
 		workspace = new CLIWorkspace({ workspacePath, resourcesPath });
 		await workspace.scan(logger);
@@ -131,7 +107,9 @@ export async function migrateCLI(params: CLIMigrationParameters): Promise<void> 
 			}
 
 			if (stat.isDirectory()) {
-				accumulator.add(await processDirectory(absolutePath, parameters, workspace, deletedModelPaths));
+				accumulator.add(
+					await processDirectory(absolutePath, parameters, workspace, deletedModelPaths)
+				);
 				continue;
 			}
 
@@ -193,9 +171,7 @@ async function processDirectory(
 
 	const accumulator = new MigrationResultAccumulator();
 
-	// Glob expects an "/" as separator, therefore it makes more sense to always replace OS default separator as "/"
-	const pattern = Path.join(directoryPath, "**", `*.${extension}`).split(Path.sep).join("/");
-	for await (const filePath of await glob(pattern, { ignore: "**/node_modules/**" })) {
+	for (const filePath of await listFiles(directoryPath, `**/*.${extension}`)) {
 		(await processFile(filePath, true, parameters, workspace, deletedModelPaths))
 			.logTo(logger, cliMessageResolver, toRelativePath(filePath))
 			.addTo(accumulator);
@@ -213,10 +189,13 @@ async function processFile(
 ): Promise<InternalMigrationResult> {
 	try {
 		const { modelType, logger, backup, modelAttributeAccessor } = parameters;
-		const model = JSON5.parse(await Fs.readFile(absolutePath, "utf-8"));
+		const content = await Fs.readFile(absolutePath, "utf-8");
+		const model = JSON5.parse(content);
 
 		if (directoryMode && !modelAttributeAccessor.isTargetModel(model)) {
-			return InternalMigrationResult.Ignore(`\nIgnore $0 because it is not a(n) ${modelType} model file`);
+			return InternalMigrationResult.Ignore(
+				`\nIgnore $0 because it is not a(n) ${modelType} model file`
+			);
 		}
 
 		logger.log(`\nReading ${toRelativePath(absolutePath)}`);
@@ -234,11 +213,18 @@ async function processFile(
 				deletedModelPaths.push(absolutePath);
 			}
 			// Always write the migrated model — other steps may still read it; deletions are applied after all steps complete.
-			await Fs.writeFile(absolutePath, `${JSON.stringify(result.getMigratedModel(), undefined, 2)}${Os.EOL}`);
+			const trailingWhitespace = content.slice(content.trimEnd().length);
+			await Fs.writeFile(
+				absolutePath,
+				`${JSON.stringify(result.getMigratedModel(), undefined, 2)}${trailingWhitespace}`
+			);
 		}
 
 		return result;
 	} catch (error) {
-		return InternalMigrationResult.Error(`$0 is not a valid ${parameters.extension} file`, String(error));
+		return InternalMigrationResult.Error(
+			`$0 is not a valid ${parameters.extension} file`,
+			String(error)
+		);
 	}
 }

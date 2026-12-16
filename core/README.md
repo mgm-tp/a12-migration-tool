@@ -25,12 +25,14 @@ export const MIGRATION_CONFIG = {
 
 // api.ts
 import { createMigrationTool } from "@com.mgmtp.a12.migrationtool/migrationtool-core/lib/web";
+
 import { MIGRATION_CONFIG } from "./config";
 
 export const pageMigrationTool = createMigrationTool(MIGRATION_CONFIG);
 
 // cli.ts
 import { createMigrationCLI } from "@com.mgmtp.a12.migrationtool/migrationtool-core/lib/cli";
+
 import { MIGRATION_CONFIG } from "./config";
 
 createMigrationCLI(MIGRATION_CONFIG);
@@ -94,6 +96,18 @@ Type: `ModelAttributeAccessor`
 Default: default implementation based on A12 Base model
 
 The accessor to get and set the model attributes.
+
+#### preValidate
+
+Type: `((model: Model, version: string) => Model) | undefined`
+
+Default: `undefined`
+
+Repairs a model before it is validated against the schema of its version, for example to remove
+a shape that an older editor wrote but the schema rejects. The tool calls it with a deep copy of
+the input and the model version, only for models of this type whose version has a migration step.
+The returned model is validated and migrated instead. A model that ends up skipped, for example
+because it is up-to-date, stays as it was read.
 
 ### ModelAttributeAccessor
 

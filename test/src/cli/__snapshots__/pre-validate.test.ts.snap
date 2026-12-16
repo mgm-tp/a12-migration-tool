@@ -1,0 +1,73 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`pre-validate repairs a legacy shape before schema validation > 
+----------Test case----------
+Command:
+page-model-migration <models-dir>/pre-validate/legacy-option.json
+Workspace:
+<models-dir>/pre-validate/legacy-option.json
+-----------------------------
+Snapshot:
+File <models-dir>/pre-validate/legacy-option.json
+ 1`] = `
+"{
+  "header": {
+    "id": "legacy-option",
+    "modelType": "page",
+    "modelVersion": "32.0.0",
+    "locales": [
+      {
+        "code": "en"
+      }
+    ],
+    "labels": [],
+    "modelReferences": [],
+    "annotations": []
+  },
+  "content": {
+    "numberField": 42,
+    "stringField": "Hello World"
+  }
+}
+"
+`;
+
+exports[`pre-validate repairs a legacy shape before schema validation > 
+----------Test case----------
+Command:
+page-model-migration <models-dir>/pre-validate/legacy-option.json
+Workspace:
+<models-dir>/pre-validate/legacy-option.json
+-----------------------------
+Snapshot:
+File structure
+ 1`] = `
+[
+  "<models-dir>/pre-validate/legacy-option.json",
+]
+`;
+
+exports[`pre-validate repairs a legacy shape before schema validation > 
+----------Test case----------
+Command:
+page-model-migration <models-dir>/pre-validate/legacy-option.json
+Workspace:
+<models-dir>/pre-validate/legacy-option.json
+-----------------------------
+Snapshot:
+Standard output
+ 1`] = `
+"---------------------
+ PAGE MIGRATION TOOL 
+---------------------
+
+Reading target/temp/pre-validate/legacy-option.json
+Migrated model target/temp/pre-validate/legacy-option.json successfully
+
+
+Migration Summary
+=================
+Migrated:       1
+Skipped :       0
+Errors  :       0"
+`;

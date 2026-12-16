@@ -1,41 +1,13 @@
-/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import { test } from "vitest";
 
 import { given } from "./assertions.js";
 
-test("Un-exist models", () => {
-	given()
+test("Un-exist models", async () => {
+	await given()
 		.when.exec(`page-model-migration <models-dir>/invalid-models/un-exist.json`)
 		.then.exitCode.should.not.beEqualZero()
 		.and.directory.should.matchSnapshot()
@@ -43,8 +15,8 @@ test("Un-exist models", () => {
 		.start();
 });
 
-test("Invalid json file", () => {
-	given()
+test("Invalid json file", async () => {
+	await given()
 		.file("<models-dir>/invalid-models/invalid-json.json")
 		.when.exec(`page-model-migration <models-dir>/invalid-models/invalid-json.json`)
 		.then.exitCode.should.not.beEqualZero()
@@ -56,7 +28,7 @@ test("Invalid json file", () => {
 		.then.stdout.should.matchSnapshot()
 		.start();
 
-	given()
+	await given()
 		.file("<models-dir>/invalid-models/invalid-json5.json")
 		.when.exec(`page-model-migration <models-dir>/invalid-models/invalid-json5.json`)
 		.then.exitCode.should.not.beEqualZero()
@@ -69,8 +41,8 @@ test("Invalid json file", () => {
 		.start();
 });
 
-test("Unknown version", () => {
-	given()
+test("Unknown version", async () => {
+	await given()
 		.file("<models-dir>/invalid-models/unknown-version.json")
 		.when.exec(`page-model-migration <models-dir>/invalid-models/unknown-version.json`)
 		.then.exitCode.should.not.beEqualZero()
@@ -79,8 +51,8 @@ test("Unknown version", () => {
 		.start();
 });
 
-test("Is not page model", () => {
-	given()
+test("Is not page model", async () => {
+	await given()
 		.file("<models-dir>/invalid-models/document-model.json")
 		.when.exec(`page-model-migration <models-dir>/invalid-models/document-model.json`)
 		.then.exitCode.should.not.beEqualZero()
@@ -88,16 +60,17 @@ test("Is not page model", () => {
 		.and.stdout.should.matchSnapshot()
 		.start();
 
-	given()
+	await given()
 		.file("<models-dir>/invalid-models/valid-json5.json")
 		.when.exec(`page-model-migration <models-dir>/invalid-models/valid-json5.json`)
 		.then.exitCode.should.not.beEqualZero()
 		.and.directory.should.matchSnapshot()
-		.and.stdout.should.matchSnapshot();
+		.and.stdout.should.matchSnapshot()
+		.start();
 });
 
-test("Invalid page model", () => {
-	given()
+test("Invalid page model", async () => {
+	await given()
 		.file("<models-dir>/invalid-models/invalid-page-model.json")
 		.when.exec(`page-model-migration <models-dir>/invalid-models/invalid-page-model.json`)
 		.then.exitCode.should.not.beEqualZero()
@@ -105,7 +78,7 @@ test("Invalid page model", () => {
 		.and.stdout.should.matchSnapshot()
 		.start();
 
-	given()
+	await given()
 		.file("<models-dir>/invalid-models/invalid-page-model-2.json")
 		.when.exec(`page-model-migration <models-dir>/invalid-models/invalid-page-model-2.json`)
 		.then.exitCode.should.not.beEqualZero()
@@ -113,17 +86,19 @@ test("Invalid page model", () => {
 		.and.stdout.should.matchSnapshot()
 		.start();
 
-	given()
+	await given()
 		.file("<models-dir>/invalid-models/invalid-page-model-with-do-not-migrate.json")
-		.when.exec(`page-model-migration <models-dir>/invalid-models/invalid-page-model-with-do-not-migrate.json`)
+		.when.exec(
+			`page-model-migration <models-dir>/invalid-models/invalid-page-model-with-do-not-migrate.json`
+		)
 		.then.exitCode.should.beEqualZero()
 		.and.directory.should.matchSnapshot()
 		.and.stdout.should.matchSnapshot()
 		.start();
 });
 
-test("Up-to-date model", () => {
-	given()
+test("Up-to-date model", async () => {
+	await given()
 		.file("<models-dir>/invalid-models/up-to-date-page-model.json")
 		.when.exec(`page-model-migration <models-dir>/invalid-models/up-to-date-page-model.json`)
 		.then.exitCode.should.beEqualZero()
@@ -132,8 +107,8 @@ test("Up-to-date model", () => {
 		.start();
 });
 
-test("Legacy model", () => {
-	given()
+test("Legacy model", async () => {
+	await given()
 		.file("<models-dir>/invalid-models/legacy.json")
 		.when.exec(`page-model-migration <models-dir>/invalid-models/legacy.json`)
 		.then.exitCode.should.not.beEqualZero()
@@ -142,8 +117,8 @@ test("Legacy model", () => {
 		.start();
 });
 
-test("Newer model", () => {
-	given()
+test("Newer model", async () => {
+	await given()
 		.file("<models-dir>/invalid-models/newer.json")
 		.when.exec(`page-model-migration <models-dir>/invalid-models/newer.json`)
 		.then.exitCode.should.beEqualZero()
@@ -152,8 +127,8 @@ test("Newer model", () => {
 		.start();
 });
 
-test("Has do-not-migrate annotation", () => {
-	given()
+test("Has do-not-migrate annotation", async () => {
+	await given()
 		.file("<models-dir>/invalid-models/do-not-migrate.json")
 		.when.exec(`page-model-migration <models-dir>/invalid-models/do-not-migrate.json`)
 		.then.exitCode.should.beEqualZero()

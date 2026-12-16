@@ -1,9 +1,0 @@
-**/steps/index.ts
-
-licenses/
-
-package.json
-invalid-json5.json
-invalid-json.json
-schema.json
-*.yaml

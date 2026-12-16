@@ -15,109 +15,106 @@ Component Overview
 
 The following third-party components are included in this distribution:
 
-- @com.mgmtp.a12.base/base-model-api 30.1.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.base/base-model-api 30.1.2, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.devtools/build-tools 1.1.2, licensed under EUPL v1.2
+- @com.mgmtp.a12.devtools/build-tools 1.4.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.devtools/eslint-config 4.0.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.devtools/oxfmt-config 0.2.0, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.devtools/prettier-config 1.1.1, licensed under EUPL v1.2
+- @com.mgmtp.a12.devtools/oxlint-config 0.1.0, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
 - @com.mgmtp.a12.devtools/tsconfig 2.0.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @eslint/compat 2.1.0, licensed under Apache-2.0
-	Source: https://github.com/eslint/rewrite/tree/main/packages/compat
-- @noble/hashes 2.2.0, licensed under MIT
+- @noble/hashes 2.4.0, licensed under MIT
 	Copyright (c) 2022 Paul Miller (https://paulmillr.com)
 	Source: https://github.com/paulmillr/noble-hashes
-- @playwright/test 1.62.1, licensed under Apache-2.0
+- @playwright/test 1.64.1, licensed under Apache-2.0
 	Copyright (c) Microsoft Corporation
 	Source: https://github.com/microsoft/playwright
+- @tony.ganchev/eslint-plugin-header 3.4.4, licensed under MIT
+	Copyright (c) 2015-present Stuart Knightley and contributors Copyright (c) 2024-present Tony Ganchev
+	Source: https://github.com/tonyganchev/eslint-plugin-header
 - @types/fs-extra 11.0.4, licensed under MIT
-	Copyrights are respective of each contributor listed at the beginning of each definition file
-	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
-- @types/git-diff 2.0.7, licensed under MIT
 	Copyrights are respective of each contributor listed at the beginning of each definition file
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 - @types/node 22.19.1, licensed under MIT
 	Copyrights are respective of each contributor listed at the beginning of each definition file.
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
-- @types/semver 7.7.1, licensed under MIT
+- @types/semver 7.8.0, licensed under MIT
 	Copyrights are respective of each contributor listed at the beginning of each definition file
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 - @types/yargs 17.0.35, licensed under MIT
 	Copyrights are respective of each contributor listed at the beginning of each definition file
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @typescript/typescript6 6.0.2, licensed under Apache-2.0
+	Copyright (c) Microsoft Corporation. All rights reserved.
+	Source: https://github.com/microsoft/TypeScript
 - ajv 8.20.0, licensed under MIT
 	Copyright (c) 2015-2021 Evgeny Poberezkin
 	Source: https://github.com/ajv-validator/ajv
 - babel-plugin-transform-assets-import-to-string 1.2.0, licensed under MIT
 	Copyright (c) 2017 Gerald Yeo
 	Source: https://github.com/yeojz/babel-plugin-transform-assets-import-to-string
-- better-ajv-errors 1.2.0, licensed under Apache-2.0
+- better-ajv-errors 3.0.3, licensed under Apache-2.0
 	Copyright 2018 Atlassian Pty Ltd
 	Source: https://github.com/atlassian/better-ajv-errors
-- chalk 5.6.2, licensed under MIT
-	Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
-	Source: https://github.com/chalk/chalk
-- eslint 10.4.1, licensed under MIT
-	Copyright OpenJS Foundation and other contributors, <www.openjsf.org>
-	Source: https://github.com/eslint/eslint
-- eslint-plugin-notice 1.0.0, licensed under MIT
-	Copyright (c) 2017 Nick Deis
-	Source: https://github.com/nickdeis/eslint-plugin-notice
-- execa 9.6.1, licensed under MIT
+- docstamp 0.6.0, licensed under MIT
+	Copyright (c) 2026 Nam Hoang Le
+	Source: https://github.com/nam-hle/docstamp
+- execa 10.2.1, licensed under MIT
 	Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 	Source: https://github.com/sindresorhus/execa
-- fs-extra 11.3.2, licensed under MIT
+- fs-extra 11.4.1, licensed under MIT
 	Copyright (c) 2011-2024 JP Richardson
 	Source: https://github.com/jprichardson/node-fs-extra
-- git-diff 2.0.6, licensed under ISC
-	Source: https://github.com/danday74/git-diff
-- glob 13.0.6, licensed under BlueOak-1.0.0
-	Source: https://github.com/isaacs/node-glob
-- inquirer 12.11.1, licensed under MIT
+- inquirer 14.2.5, licensed under MIT
 	Copyright (c) 2025 Simon Boudrias
 	Source: https://github.com/SBoudrias/Inquirer.js
-- jiti 2.6.1, licensed under MIT
+- jiti 2.7.0, licensed under MIT
 	Copyright (c) Pooya Parsa <pooya@pi0.io>
 	Source: https://github.com/unjs/jiti
 - json5 2.2.3, licensed under MIT
 	Copyright (c) 2012-2018 Aseem Kishore, and others
 	Source: https://github.com/json5/json5
-- prettier 3.8.3, licensed under MIT
-	Copyright © James Long and contributors
-	Source: https://github.com/prettier/prettier
-- prettier 3.6.2, licensed under MIT
-	Copyright © James Long and contributors
-	Source: https://github.com/prettier/prettier
+- oxfmt 0.75.0, licensed under MIT
+	Copyright (c) 2024-present VoidZero Inc. & Contributors AND Copyright (c) 2023 Boshen
+	Source: https://github.com/oxc-project/oxc
+- oxlint 1.90.0, licensed under MIT
+	Copyright (c) 2024-present VoidZero Inc. & Contributors AND Copyright (c) 2023 Boshen
+	Source: https://github.com/oxc-project/oxc
+- remark-cli 12.0.1, licensed under MIT
+	Copyright (c) 2014 Titus Wormer <tituswormer@gmail.com>
+	Source: https://github.com/remarkjs/remark/tree/main/packages/remark-cli
+- remark-validate-links 13.1.0, licensed under MIT
+	Copyright (c) Titus Wormer <tituswormer@gmail.com>
+	Source: https://github.com/remarkjs/remark-validate-links
 - rimraf 6.1.3, licensed under BlueOak-1.0.0
 	Copyright (c) 2011-2023 Isaac Z. Schlueter and Contributors
 	Source: https://github.com/isaacs/rimraf
-- semver 7.7.3, licensed under ISC
+- semver 7.8.5, licensed under ISC
 	Copyright (c) Isaac Z. Schlueter and Contributors
 	Source: https://github.com/npm/node-semver
 - ts-json-schema-generator 2.9.1-next.13, licensed under MIT
 	Copyright (c) 2019, TypeScript JSON Schema
 	Source: https://github.com/vega/ts-json-schema-generator
-- ts-morph 27.0.2, licensed under MIT
+- ts-morph 28.0.0, licensed under MIT
 	Copyright (c) 2017 David Sherret
 	Source: https://github.com/dsherret/ts-morph
-- typescript 6.0.3, licensed under Apache-2.0
+- typescript 7.0.2, licensed under Apache-2.0
 	Copyright (c) Microsoft Corporation
 	Source: https://github.com/microsoft/TypeScript
-- vite 8.0.16, licensed under MIT
+- vite 8.3.5, licensed under MIT
 	Copyright (c) 2019-present, VoidZero Inc. and Vite contributors
 	Source: https://github.com/vitejs/vite
-- vitest 4.1.8, licensed under MIT
-	Copyright (c) 2021-Present Vitest Team
+- vitest 5.0.5, licensed under MIT
+	Copyright (c) 2021-Present VoidZero Inc. and Vitest contributors
 	Source: https://github.com/vitest-dev/vitest
-- yargs 17.7.2, licensed under MIT
+- yargs 18.2.0, licensed under MIT
 	Copyright 2014 Contributors (ben@npmjs.com) and Copyright 2010 James Halliday (mail@substack.net)
 	Source: https://github.com/yargs/yargs
 

@@ -1,50 +1,40 @@
-/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
-import chalk from "chalk";
-import yargs from "yargs";
+import { styleText } from "node:util";
+
+import yargs, { type ArgumentsCamelCase, type Argv } from "yargs";
 import { hideBin } from "yargs/helpers";
 
 import { createDefaultModelAttributeAccessor } from "../../core/shared.js";
 import type { Logger, MigrationParameters } from "../../types.js";
 
+import { checkNodeVersion } from "./check-node-version.js";
 import { loadUserConfig } from "./load-user-config.js";
 import { migrateCLI } from "./process.js";
 import type { CLIMigrationOptions } from "./types.js";
 
-const yargsInstance = yargs(hideBin(process.argv));
-
 /** @public */
 export function createMigrationCLI(params: MigrationParameters) {
+	checkNodeVersion();
+
+	runMigrationCLI(params, hideBin(process.argv)).then(exitCode => {
+		if (exitCode !== 0) {
+			process.exit(exitCode);
+		}
+	});
+}
+
+/**
+ * Runs the CLI in the current process and resolves to its exit code. Meant for tests;
+ * tools call createMigrationCLI. Not marked internal: stripInternal would drop its typings.
+ */
+export async function runMigrationCLI(
+	params: MigrationParameters,
+	args: string[],
+	scriptName?: string
+): Promise<number> {
 	const {
 		commandName,
 		modelType,
@@ -54,7 +44,10 @@ export function createMigrationCLI(params: MigrationParameters) {
 
 	const configFileTemplate = `${params.modelType.toLowerCase()}-model-migration.config`;
 
-	let builder = (commandName ? yargsInstance.scriptName(commandName) : yargsInstance)
+	const name = commandName ?? scriptName;
+	const yargsInstance = yargs().exitProcess(false);
+
+	let builder = (name ? yargsInstance.scriptName(name) : yargsInstance)
 		.usage(
 			"Usage: $0 <paths> [options]\n" +
 				`<paths> can be specified as a list of files or a folder that will be searched for ${modelType} model files`
@@ -112,7 +105,8 @@ export function createMigrationCLI(params: MigrationParameters) {
 		builder = builder
 			.option("workspace", {
 				alias: "w",
-				description: "Path to the workspace directory for model and resource lookup (if --resources is not specified)",
+				description:
+					"Path to the workspace directory for model and resource lookup (if --resources is not specified)",
 				type: "string"
 			})
 			.option("resources", {
@@ -127,7 +121,11 @@ export function createMigrationCLI(params: MigrationParameters) {
 			builder = builder.option(key, opts);
 		}
 	}
-	const argv = builder.locale("en").parseSync();
+	const parsed = await parseArgs(builder.locale("en"), args);
+	if (typeof parsed === "number") {
+		return parsed;
+	}
+	const argv = parsed;
 
 	const options: CLIMigrationOptions = {
 		...argv,
@@ -139,7 +137,7 @@ export function createMigrationCLI(params: MigrationParameters) {
 
 	const logger = createCLILogger(options.debug);
 
-	loadMaybeUserConfig().then((fileConfig) => {
+	return loadMaybeUserConfig().then(fileConfig => {
 		const isCliArgument = (key: string): key is Extract<keyof typeof argv, string> => key in argv;
 		const isConfigObject = (value: unknown): value is Record<string, unknown> =>
 			typeof value === "object" && value !== null && !Array.isArray(value);
@@ -158,15 +156,18 @@ export function createMigrationCLI(params: MigrationParameters) {
 			? { ...(isConfigObject(fileConfig) ? fileConfig : {}), ...customValues }
 			: fileConfig;
 
-		migrateCLI({
+		return migrateCLI({
 			...options,
 			...params,
 			logger,
 			extension,
 			userConfig,
 			modelAttributeAccessor
-		}).catch(() => process.exit(1));
-	});
+		}).then(
+			() => 0,
+			() => 1
+		);
+	}, reportConfigError);
 
 	async function loadMaybeUserConfig() {
 		if (!params.postMigration) {
@@ -177,23 +178,56 @@ export function createMigrationCLI(params: MigrationParameters) {
 	}
 }
 
+// Help, --version and usage errors end the run here with an exit code, printing yargs' text.
+function parseArgs<T>(builder: Argv<T>, args: string[]): Promise<ArgumentsCamelCase<T> | number> {
+	return new Promise(resolve => {
+		builder.parse(args, {}, (error, argv, output) => {
+			if (error) {
+				console.error(output || error.message);
+				resolve(1);
+				return;
+			}
+			if (output) {
+				console.log(output);
+				resolve(0);
+				return;
+			}
+			resolve(argv as ArgumentsCamelCase<T>);
+		});
+	});
+}
+
+function reportConfigError(error: unknown) {
+	console.error(error);
+	return 1;
+}
+
 const isExecutedByElectron = () => {
 	// This variable built_with_electron = 1 when it runs in Electron Environment
-	return (process.config.variables as { [key: string]: number | boolean | string }).built_with_electron;
+	return (process.config.variables as { [key: string]: number | boolean | string })
+		.built_with_electron;
 };
 
 function createCLILogger(debug: boolean): Logger {
 	return {
-		log: (text) => {
+		log: text => {
 			console.log(text);
 		},
 		error(text: string) {
-			console.log(chalk.red(text));
+			console.log(colorEachLine("red", text));
 		},
 		info(text: string) {
 			if (debug) {
-				console.log(chalk.blue(text));
+				console.log(colorEachLine("blue", text));
 			}
 		}
 	};
+}
+
+// Per line, as chalk did, so each line stays colored when output is paged or split.
+function colorEachLine(color: "red" | "blue", text: string): string {
+	return text
+		.split("\n")
+		.map(line => styleText(color, line))
+		.join("\n");
 }

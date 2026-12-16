@@ -1,40 +1,13 @@
-/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import * as FsSync from "node:fs";
 import * as Fs from "node:fs/promises";
 import * as Path from "node:path";
 import * as Process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { diff } from "node:util";
 
 import { Ajv } from "ajv";
 import betterAjvErrors from "better-ajv-errors";
@@ -48,7 +21,9 @@ export async function parseConfig(configPath: string | undefined): Promise<Resol
 	const absoluteConfigPath = resolvePath(configPath ?? "migration-tool.config.json", Process.cwd());
 	const configFileDirPath = Path.dirname(absoluteConfigPath);
 
-	const userConfig = await validateConfig(JSON.parse(await Fs.readFile(absoluteConfigPath, "utf8")));
+	const userConfig = await validateConfig(
+		JSON.parse(await Fs.readFile(absoluteConfigPath, "utf8"))
+	);
 	const {
 		tsConfigPath,
 		modelInterfaceName,
@@ -62,9 +37,13 @@ export async function parseConfig(configPath: string | undefined): Promise<Resol
 
 	return {
 		...rest,
-		modelInterfaceName: (version) => resolveModelInterfaceName(version, modelInterfaceName),
-		adjustModelFuncPath: adjustModelFuncPath ? resolvePath(adjustModelFuncPath, configFileDirPath) : undefined,
-		referenceModelPath: referenceModelPath ? resolvePath(referenceModelPath, configFileDirPath) : undefined,
+		modelInterfaceName: version => resolveModelInterfaceName(version, modelInterfaceName),
+		adjustModelFuncPath: adjustModelFuncPath
+			? resolvePath(adjustModelFuncPath, configFileDirPath)
+			: undefined,
+		referenceModelPath: referenceModelPath
+			? resolvePath(referenceModelPath, configFileDirPath)
+			: undefined,
 		stepsDirPath: resolvePath(stepsDirPath, configFileDirPath),
 		tsConfigPath: resolvedTsConfigPath
 	};
@@ -99,7 +78,9 @@ async function validateConfig(config: object): Promise<UserConfiguration> {
 	const validate = new Ajv().compile(configSchema.default);
 
 	if (!validate(config) && validate.errors) {
-		console.error(betterAjvErrors(configSchema, config, validate.errors, { format: "js", indent: 2 }));
+		console.error(
+			betterAjvErrors(configSchema, config, validate.errors, { format: "js", indent: 2 })
+		);
 		throw new Error("Invalid migration tool config");
 	}
 
@@ -161,4 +142,32 @@ export async function extractStepInfos(config: ResolvedConfiguration): Promise<S
 
 export function getIndexFilePath(config: ResolvedConfiguration) {
 	return Path.join(config.stepsDirPath, INDEX_FILE_NAME);
+}
+
+const DIFF_CONTEXT_LINES = 3;
+
+/**
+ * Line diff, `-` for lines only in `expected`, `+` only in `actual`, with 3 lines of context
+ * and `...` for skipped lines; undefined when equal.
+ */
+export function diffLines(expected: string, actual: string): string | undefined {
+	if (expected === actual) {
+		return undefined;
+	}
+
+	const prefixes = { "0": " ", "1": "-", "-1": "+" } as const;
+	const entries = diff(expected.split("\n"), actual.split("\n"));
+	const changedIndexes = entries.flatMap(([operation], index) => (operation === 0 ? [] : [index]));
+	const isShown = (index: number) =>
+		changedIndexes.some(changed => Math.abs(changed - index) <= DIFF_CONTEXT_LINES);
+
+	const output: string[] = [];
+	entries.forEach(([operation, line], index) => {
+		if (isShown(index)) {
+			output.push(`${prefixes[operation]}${line}`);
+		} else if (index > 0 && isShown(index - 1)) {
+			output.push("...");
+		}
+	});
+	return output.join("\n");
 }

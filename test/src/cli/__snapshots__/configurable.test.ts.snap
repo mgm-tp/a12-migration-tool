@@ -170,8 +170,8 @@ Snapshot:
 Standard output
  1`] = `
 "Usage: configurable-page-model-migration <paths> [options]
-<paths> can be specif
-ied as a list of files or a folder that will be searched for page model files
+<paths> can be specified as a list of files or a folder that will be searched
+for page model files
 
 Options:
   -h, --help             Show help                    [boolean] [default: false]
@@ -186,7 +186,7 @@ Options:
   -c, --config           Path to the configuration file
                      [string] [default: <cwd>/page-model-migration.config.[tj]s]
       --validate-schema  Enable or disable validation of models against the JSON
-                          schemas                      [boolean] [default: true]"
+                         schemas                       [boolean] [default: true]"
 `;
 
 exports[`configurable > upgrade version with skip post migration > 

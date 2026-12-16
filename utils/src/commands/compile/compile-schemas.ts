@@ -1,41 +1,12 @@
-/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import * as FsSync from "node:fs";
 import * as Fs from "node:fs/promises";
 import { createRequire } from "node:module";
 import * as Path from "node:path";
 
-import gitDiff from "git-diff";
 import {
 	DEFAULT_CONFIG,
 	SchemaGenerator,
@@ -47,12 +18,14 @@ import type ts from "typescript";
 
 import { CHECK_MARK, SCHEMA_FILE_NAME, VERSION_PREFIX } from "../../constants.js";
 import type { ResolvedConfiguration } from "../../types.js";
-import { getLatestVersion } from "../../utils.js";
+import { diffLines, getLatestVersion } from "../../utils.js";
 
 const REFERENCE_SCHEMA_FILE_NAME = "schema.ref.json";
 
 // The program comes from ts-json-schema-generator's own TypeScript; the host's may be TypeScript 7, which has no compiler API.
-const generatorTypeScript: typeof ts = createRequire(import.meta.resolve("ts-json-schema-generator"))("typescript");
+const generatorTypeScript: typeof ts = createRequire(
+	import.meta.resolve("ts-json-schema-generator")
+)("typescript");
 
 interface SchemaSource {
 	generator: SchemaGenerator;
@@ -68,18 +41,24 @@ interface SchemaTarget {
 export async function validateLatestSchema(config: ResolvedConfiguration) {
 	const latestVersion = `${VERSION_PREFIX}${await getLatestVersion(config)}`;
 	const latestSchemaPath = Path.join(config.stepsDirPath, latestVersion, SCHEMA_FILE_NAME);
-	const referenceSchemaPath = Path.join(config.stepsDirPath, latestVersion, REFERENCE_SCHEMA_FILE_NAME);
+	const referenceSchemaPath = Path.join(
+		config.stepsDirPath,
+		latestVersion,
+		REFERENCE_SCHEMA_FILE_NAME
+	);
 	const [target] = resolveTargets(config, [latestVersion]);
 
 	await writeSchema(referenceSchemaPath, createSchema(createGenerator(config), target, config));
 
-	const diff = gitDiff(await Fs.readFile(referenceSchemaPath, "utf-8"), await Fs.readFile(latestSchemaPath, "utf-8"), {
-		color: false,
-		noHeaders: true
-	});
+	const diff = diffLines(
+		await Fs.readFile(referenceSchemaPath, "utf-8"),
+		await Fs.readFile(latestSchemaPath, "utf-8")
+	);
 
 	if (diff !== undefined) {
-		throw new Error(`Schema at ${latestSchemaPath} does not match against the generated one. \nDiff: ${diff}`);
+		throw new Error(
+			`Schema at ${latestSchemaPath} does not match against the generated one. \nDiff: ${diff}`
+		);
 	}
 
 	await Fs.unlink(referenceSchemaPath);
@@ -108,7 +87,10 @@ export async function compileSchemas(config: ResolvedConfiguration) {
 		if (!FsSync.lstatSync(Path.join(config.stepsDirPath, version)).isDirectory()) {
 			continue;
 		}
-		if (config.persistentSchema && FsSync.existsSync(Path.join(config.stepsDirPath, version, SCHEMA_FILE_NAME))) {
+		if (
+			config.persistentSchema &&
+			FsSync.existsSync(Path.join(config.stepsDirPath, version, SCHEMA_FILE_NAME))
+		) {
 			console.log(`Schema file for ${version} already exists`);
 			continue;
 		}
@@ -133,14 +115,18 @@ export async function compileSchemas(config: ResolvedConfiguration) {
 }
 
 function resolveTargets(config: ResolvedConfiguration, versions: string[]): SchemaTarget[] {
-	return versions.map((version) => {
+	return versions.map(version => {
 		const modelFilePath = Path.join(config.stepsDirPath, version, config.stepModelFileName);
 
 		if (!FsSync.existsSync(modelFilePath)) {
 			throw new Error(`Model file ${modelFilePath} does not exist`);
 		}
 
-		return { version, modelFilePath, typeName: config.modelInterfaceName(version.replace(VERSION_PREFIX, "")) };
+		return {
+			version,
+			modelFilePath,
+			typeName: config.modelInterfaceName(version.replace(VERSION_PREFIX, ""))
+		};
 	});
 }
 
@@ -182,7 +168,9 @@ function createSchema(
 	const node = findModelNode(program, target);
 
 	if (node === undefined) {
-		throw new Error(`Type ${target.typeName} for ${target.version} does not exist in ${target.modelFilePath}`);
+		throw new Error(
+			`Type ${target.typeName} for ${target.version} does not exist in ${target.modelFilePath}`
+		);
 	}
 
 	try {
@@ -200,14 +188,16 @@ function findModelNode(program: ts.Program, target: SchemaTarget): ts.Node | und
 	const checker = program.getTypeChecker();
 	const sourceFile = program
 		.getSourceFiles()
-		.find((file) => Path.resolve(file.fileName) === Path.resolve(target.modelFilePath));
+		.find(file => Path.resolve(file.fileName) === Path.resolve(target.modelFilePath));
 	const moduleSymbol = sourceFile && checker.getSymbolAtLocation(sourceFile);
 
 	if (moduleSymbol === undefined) {
 		return undefined;
 	}
 
-	const exportedSymbol = checker.getExportsOfModule(moduleSymbol).find((symbol) => symbol.name === target.typeName);
+	const exportedSymbol = checker
+		.getExportsOfModule(moduleSymbol)
+		.find(symbol => symbol.name === target.typeName);
 
 	if (exportedSymbol === undefined) {
 		return undefined;
@@ -228,7 +218,11 @@ async function writeSchema(filePath: string, schema: unknown): Promise<void> {
 	await Fs.rename(temporaryFilePath, filePath);
 }
 
-function toSchemaError(error: unknown, config: ResolvedConfiguration, versions?: string[]): unknown {
+function toSchemaError(
+	error: unknown,
+	config: ResolvedConfiguration,
+	versions?: string[]
+): unknown {
 	if (!(error instanceof Error) || !("diagnostic" in error)) {
 		return error;
 	}
@@ -239,20 +233,23 @@ function toSchemaError(error: unknown, config: ResolvedConfiguration, versions?:
 	const subject = failingVersions.length > 0 ? failingVersions.join(", ") : "the step models";
 
 	return new Error(
-		`Failed to generate JSON schema for ${subject}\n${generatorTypeScript.formatDiagnostics(diagnostics, {
-			getCanonicalFileName: (fileName) => fileName,
-			getCurrentDirectory: () => "",
-			getNewLine: () => "\n"
-		})}`
+		`Failed to generate JSON schema for ${subject}\n${generatorTypeScript.formatDiagnostics(
+			diagnostics,
+			{
+				getCanonicalFileName: fileName => fileName,
+				getCurrentDirectory: () => "",
+				getNewLine: () => "\n"
+			}
+		)}`
 	);
 }
 
 function resolveVersions(diagnostics: ts.Diagnostic[], config: ResolvedConfiguration): string[] {
 	const versions = diagnostics
-		.map((diagnostic) => diagnostic.file?.fileName)
-		.filter((fileName) => fileName !== undefined)
-		.map((fileName) => Path.relative(config.stepsDirPath, fileName).split(Path.sep)[0])
-		.filter((version) => version?.startsWith(VERSION_PREFIX));
+		.map(diagnostic => diagnostic.file?.fileName)
+		.filter(fileName => fileName !== undefined)
+		.map(fileName => Path.relative(config.stepsDirPath, fileName).split(Path.sep)[0])
+		.filter(version => version?.startsWith(VERSION_PREFIX));
 
 	return [...new Set(versions)];
 }

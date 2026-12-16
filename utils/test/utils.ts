@@ -1,55 +1,46 @@
-/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
+import * as Fs from "node:fs";
 import * as Path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { execaSync } from "execa";
+import { execa } from "execa";
 
 const __dirname = Path.dirname(fileURLToPath(import.meta.url));
 
 export const FIXTURES_DIR = Path.join(__dirname, "fixtures");
+// Inside the package, so fixture copies still resolve packages from utils/node_modules.
+export const FIXTURE_COPIES_DIR = Path.join(__dirname, "..", "target", "fixtures");
 export const BIN_PATH = Path.join(__dirname, "..", "bin", "migration-tool-utils");
 export const TYPESCRIPT_7_HOST = Path.join(__dirname, "typescript-7-host", "register.mjs");
 
-export function execute(command: string, fixtureName = "basic", env?: Record<string, string>) {
-	let result;
+interface ExecuteOptions {
+	env?: Record<string, string>;
+	/** Prepares the fixture copy before the command runs. */
+	setup?: (fixtureDir: string) => void;
+}
 
-	try {
-		const cwd = Path.join(FIXTURES_DIR, fixtureName);
-		result = execaSync({ cwd, env })`${command.replace("migration-tool-utils", BIN_PATH).trim().split(" ")}`;
-	} catch (error) {
-		result = error as any;
-	}
+/** Runs the command in a fresh copy of the fixture, so tests can run concurrently. */
+export async function execute(command: string, fixtureName = "basic", options?: ExecuteOptions) {
+	const fixtureDir = copyFixture(fixtureName);
+	options?.setup?.(fixtureDir);
 
-	return result;
+	const result = await execa({ cwd: fixtureDir, env: options?.env, reject: false })`${command
+		.replace("migration-tool-utils", BIN_PATH)
+		.trim()
+		.split(" ")}`;
+
+	return { exitCode: result.exitCode, stdout: result.stdout, stderr: result.stderr, fixtureDir };
+}
+
+function copyFixture(fixtureName: string): string {
+	Fs.mkdirSync(FIXTURE_COPIES_DIR, { recursive: true });
+	const fixtureDir = Fs.mkdtempSync(Path.join(FIXTURE_COPIES_DIR, `${fixtureName}-`));
+	Fs.cpSync(Path.join(FIXTURES_DIR, fixtureName), fixtureDir, {
+		recursive: true,
+		filter: source => !["lib", "node_modules"].includes(Path.basename(source))
+	});
+	return fixtureDir;
 }

@@ -1,0 +1,19 @@
+{
+	"header": {
+		"id": "legacy-option",
+		"modelType": "page",
+		"modelVersion": "30.0.0",
+		"locales": [
+			{
+				"code": "en"
+			}
+		],
+		"labels": [],
+		"modelReferences": [],
+		"annotations": []
+	},
+	"content": {
+		"numberField": 42,
+		"legacyOption": {}
+	}
+}

@@ -80,8 +80,8 @@ Snapshot:
 File structure
  1`] = `
 [
-  "<models-dir>/basic/v30.0.0-1.json_bak",
   "<models-dir>/basic/v30.0.0-1.json",
+  "<models-dir>/basic/v30.0.0-1.json_bak",
 ]
 `;
 

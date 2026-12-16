@@ -1,0 +1,15 @@
+version: 4
+files:
+  "specs/04-terms.md": 66993a79f9da25d325cd042b2fb3e580f4ad1b67c6fca064d2855d022202cb3f
+  "specs/05-entities.md": 5a4cea1b1982734a5448dc7857aeb2de276f8babc4124efdfe462f2b6140051e
+  "specs/06-configuration.md": 77dc2dfd8d05a063d943b47a10bd5b50a29a03d82465338563664b7a9fc33dac
+  "specs/07-version-selection.md": 9bbc58b4a86fa883f524a766626566cf3e852901192eb466b59586872a9f6a1f
+  "specs/08-step-context.md": d1e082c1468575d43c32fe8d042b7b6dc2367180b66a348999a6c59f57fe1ce5
+  "specs/09-workspace-detection.md": b7b286d517f99bf359d7b7892c84fe868fdadec6112b2b1a943623e176deed0f
+  "specs/10-workspace-changes.md": 942e60c0679e82f64ffac700212b0387f7ceb17180ffdf740add6183348affaa
+  "specs/11-commit.md": 30fb29327d13b200d2b72d2c7beb439711f5682bbce8804f3a5d8ca015606067
+  "specs/12-command-line.md": b7b286d517f99bf359d7b7892c84fe868fdadec6112b2b1a943623e176deed0f
+  "specs/13-exit-codes.md": b7b286d517f99bf359d7b7892c84fe868fdadec6112b2b1a943623e176deed0f
+  "specs/14-output.md": 3ae6aea5d58c3f95d9c51095c4d8fa47f73731414e34767b9a8a081f7d5099f8
+  "specs/15-web-api.md": e9fa14329351f521f51446c1c77883992d046ecbd72a7ae53b0ef5e001e95d2c
+  "specs/16-compatibility.md": 1add7f98ace12652ccd4e00c45e359b5e2c2774ea340258a33ba403625aace4d

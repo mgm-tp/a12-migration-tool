@@ -1,34 +1,6 @@
-/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import * as Path from "node:path";
@@ -43,7 +15,6 @@ import {
 } from "../../src/commands/generate-step.js";
 import { TRANSFORM_FILE_NAME, VERSION_PREFIX } from "../../src/constants.js";
 import { parseConfig } from "../../src/utils.js";
-
 import { FIXTURES_DIR } from "../utils.js";
 
 function getConfigPath(fixtureName: string) {
@@ -63,16 +34,16 @@ async function cleanStepDir(fixtureName: string, version: string) {
 }
 
 function assertFileMatchSnapshot(fixtureName: string, version: string, fileName: string) {
-	expect(readFileSync(Path.join(getStepDir(fixtureName, version), `${fileName}.ts`), "utf8")).toMatchSnapshot(
-		`${version}/${fileName}.ts`
-	);
+	expect(
+		readFileSync(Path.join(getStepDir(fixtureName, version), `${fileName}.ts`), "utf8")
+	).toMatchSnapshot(`${version}/${fileName}.ts`);
 }
 
 async function validateAnswer(fixtureName: string, answers: GenerateStepAnswers) {
 	const config = await parseConfig(getConfigPath(fixtureName));
 	const scenario = await createScenario(config);
 
-	const availableVersions = scenario.versionChoices.map((choice) => choice.value);
+	const availableVersions = scenario.versionChoices.map(choice => choice.value);
 	expect(availableVersions.includes(answers.nextVersion)).toBeTruthy();
 }
 
@@ -95,7 +66,9 @@ describe("Generate step", () => {
 	describe("when latest version is an official major (30.0.0)", () => {
 		const fixtureName = "latest-official-major";
 		it("should generate scenario correctly", async () => {
-			expect(await createScenario(await parseConfig(getConfigPath(fixtureName)))).toMatchSnapshot("scenario");
+			expect(await createScenario(await parseConfig(getConfigPath(fixtureName)))).toMatchSnapshot(
+				"scenario"
+			);
 		});
 
 		describe("when user chooses the next minor pre version without transformation", () => {
@@ -140,7 +113,9 @@ describe("Generate step", () => {
 	describe("when latest version is a minor pre (30.1.0-pre.2)", () => {
 		const fixtureName = "latest-pre-minor";
 		it("should generate scenario correctly", async () => {
-			expect(await createScenario(await parseConfig(getConfigPath(fixtureName)))).toMatchSnapshot("scenario");
+			expect(await createScenario(await parseConfig(getConfigPath(fixtureName)))).toMatchSnapshot(
+				"scenario"
+			);
 		});
 
 		describe("when choose the next minor pre version without transformation", () => {
@@ -223,9 +198,9 @@ describe("Generate step", () => {
 
 	describe("when latest version is an official minor (version-30.1.0)", () => {
 		it("should generate scenario correctly", async () => {
-			expect(await createScenario(await parseConfig(getConfigPath("latest-official-minor")))).toMatchSnapshot(
-				"scenario"
-			);
+			expect(
+				await createScenario(await parseConfig(getConfigPath("latest-official-minor")))
+			).toMatchSnapshot("scenario");
 		});
 	});
 });

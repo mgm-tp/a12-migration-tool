@@ -1,81 +1,114 @@
-/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import * as Fs from "node:fs";
 import * as Path from "node:path";
-import * as process from "node:process";
 import { fileURLToPath } from "node:url";
+import { format } from "node:util";
 
-import { SyncResult, execaSync } from "execa";
 import Fse from "fs-extra";
-import { globSync } from "glob";
-import { expect } from "vitest";
+import { expect, onTestFinished, vi } from "vitest";
+
+import { runMigrationCLI } from "@com.mgmtp.a12.migrationtool/migrationtool-core/cli";
+import type { MigrationParameters } from "@com.mgmtp.a12.migrationtool/migrationtool-core/types";
 
 const __dirname = Path.dirname(fileURLToPath(import.meta.url));
 
 export const FIXTURES_PATH = Path.join(__dirname, "..", "..", "fixtures");
 const MODELS_PATH = Path.join(FIXTURES_PATH, "models");
-const TEMP_PATH = Path.join(__dirname, "..", "..", "target", "temp");
+const TEMP_ROOT = Path.join(__dirname, "..", "..", "target", "temp");
 const MODELS_PATH_PLACEHOLDER = "<models-dir>";
 const TEST_DIR = "<TEST_DIR>";
+// Tests change the working directory; output paths stay relative to the test package.
+const ROOT_CWD = process.cwd();
 
-interface Workspace {
-	files: string[];
+// The fixture tools generate their steps index and schemas at compile time, so they load from lib.
+const TOOL_FIXTURE_DIRS: Record<string, string> = {
+	"page-model-migration": "page-model-migration",
+	"generic-model-migration": "generic-model-migration",
+	"workspace-asset-migration": "workspace-asset-model-migration",
+	"configurable-page-model-migration": "configurable-page-model-migration"
+};
+
+interface CliResult {
+	exitCode: number;
+	stdout: string;
+	stderr: string;
 }
 
-interface TestCase extends Workspace {
+interface TestCase {
 	command: string;
 	cwd?: string;
-	result: SyncResult;
+	files: string[];
+	tempPath: string;
+	result: CliResult;
+}
+
+type Step = () => void | Promise<void>;
+
+/** Steps run in order on `start()`, since running the CLI is asynchronous. */
+class Scenario {
+	readonly steps: Step[] = [];
+	readonly tempPath: string;
+	files: string[] = [];
+	testCase: TestCase | undefined;
+	started = false;
+
+	constructor() {
+		Fse.mkdirsSync(TEMP_ROOT);
+		this.tempPath = Fs.mkdtempSync(Path.join(TEMP_ROOT, "t-"));
+	}
+
+	get current(): TestCase {
+		if (!this.testCase) {
+			throw new Error("Assertion before exec()");
+		}
+		return this.testCase;
+	}
+
+	copyFile(filePath: string) {
+		Fse.copySync(
+			filePath.replace(MODELS_PATH_PLACEHOLDER, MODELS_PATH),
+			filePath.replace(MODELS_PATH_PLACEHOLDER, this.tempPath)
+		);
+	}
 }
 
 export function given() {
-	Fse.removeSync(TEMP_PATH);
-	Fse.mkdirsSync(TEMP_PATH);
-
-	return new Setup();
+	const scenario = new Scenario();
+	onTestFinished(() => {
+		if (!scenario.started) {
+			throw new Error("A given() chain never ran: end it with `await ....start()`");
+		}
+	});
+	return new Setup(scenario);
 }
 
 class Setup {
-	constructor(private workspace: Workspace = { files: [] }) {}
+	constructor(private scenario: Scenario) {}
 
 	thatWorkspace() {
-		this.workspace.files.forEach((file) => this.copyFile(file));
-		return new Setup({ ...this.workspace });
+		this.scenario.steps.push(() =>
+			this.scenario.files.forEach(file => this.scenario.copyFile(file))
+		);
+		return this;
 	}
 
 	file(path: string) {
-		this.copyFile(path);
-		this.workspace = { files: [...this.workspace.files, path] };
+		this.scenario.steps.push(() => {
+			this.scenario.copyFile(path);
+			this.scenario.files = [...this.scenario.files, path];
+		});
+		return this;
+	}
+
+	/** Rewrites a file already copied into the temp workspace. */
+	transformFile(path: string, transform: (content: string) => string) {
+		this.scenario.steps.push(() => {
+			const tempFile = path.replace(MODELS_PATH_PLACEHOLDER, this.scenario.tempPath);
+			Fs.writeFileSync(tempFile, transform(Fs.readFileSync(tempFile, "utf-8")));
+		});
 		return this;
 	}
 
@@ -84,29 +117,60 @@ class Setup {
 	}
 
 	exec(command: string, options?: { cwd?: string }) {
-		let result: SyncResult;
-
-		try {
-			result = execaSync({
-				...options,
-				env: { FORCE_COLOR: "true" }
-			})`${command.replaceAll(MODELS_PATH_PLACEHOLDER, TEMP_PATH).replaceAll(TEST_DIR, process.cwd()).split(" ")}`;
-		} catch (e) {
-			result = e as any;
-		}
-
-		return new MainAssertion({ command, cwd: options?.cwd, result, ...this.workspace });
+		const { scenario } = this;
+		scenario.steps.push(async () => {
+			const [toolName, ...args] = command
+				.replaceAll(MODELS_PATH_PLACEHOLDER, scenario.tempPath)
+				.replaceAll(TEST_DIR, ROOT_CWD)
+				.split(" ");
+			const result = await runInProcess(toolName, args, options?.cwd ?? ROOT_CWD);
+			scenario.testCase = {
+				command,
+				cwd: options?.cwd,
+				files: scenario.files,
+				tempPath: scenario.tempPath,
+				result
+			};
+		});
+		return new MainAssertion(scenario);
 	}
 
 	get when() {
 		return this;
 	}
+}
 
-	private copyFile(filePath: string) {
-		Fse.copySync(
-			filePath.replace(MODELS_PATH_PLACEHOLDER, MODELS_PATH),
-			filePath.replace(MODELS_PATH_PLACEHOLDER, TEMP_PATH)
-		);
+async function runInProcess(toolName: string, args: string[], cwd: string): Promise<CliResult> {
+	const fixtureDir = TOOL_FIXTURE_DIRS[toolName];
+	if (!fixtureDir) {
+		throw new Error(`Unknown migration tool in test: ${toolName}`);
+	}
+	const { MIGRATION_CONFIG } = (await import(
+		Path.join(FIXTURES_PATH, fixtureDir, "lib", "config.js")
+	)) as { MIGRATION_CONFIG: MigrationParameters };
+
+	const stdout: string[] = [];
+	const stderr: string[] = [];
+	const capture =
+		(target: string[]) =>
+		(...data: unknown[]) => {
+			target.push(format(...data));
+		};
+	const spies = [
+		vi.spyOn(console, "log").mockImplementation(capture(stdout)),
+		vi.spyOn(console, "info").mockImplementation(capture(stdout)),
+		vi.spyOn(console, "error").mockImplementation(capture(stderr)),
+		vi.spyOn(console, "warn").mockImplementation(capture(stderr))
+	];
+
+	// The global process.chdir, not node:process's: only the global one refreshes the cwd cache.
+	process.chdir(cwd);
+	try {
+		const exitCode = await runMigrationCLI(MIGRATION_CONFIG, args, toolName);
+		return { exitCode, stdout: stdout.join("\n"), stderr: stderr.join("\n") };
+	} finally {
+		process.chdir(ROOT_CWD);
+		spies.forEach(spy => spy.mockRestore());
 	}
 }
 
@@ -129,7 +193,7 @@ class BaseAssertion {
 }
 
 class MainAssertion extends BaseAssertion {
-	constructor(public testCase: TestCase) {
+	constructor(readonly scenario: Scenario) {
 		super();
 	}
 
@@ -142,19 +206,28 @@ class MainAssertion extends BaseAssertion {
 	}
 
 	get stdout() {
-		return new StdoutAssertion(this);
+		return new OutputAssertion(this, "stdout", "Standard output");
 	}
 
 	get stderr() {
-		return new StderrAssertion(this);
+		return new OutputAssertion(this, "stderr", "Standard error");
 	}
 
 	get given() {
-		return new Setup({ files: this.testCase.files });
+		return new Setup(this.scenario);
 	}
 
-	start() {
-		return this.testCase;
+	addStep(step: (testCase: TestCase) => void) {
+		this.scenario.steps.push(() => step(this.scenario.current));
+		return this;
+	}
+
+	async start() {
+		this.scenario.started = true;
+		for (const step of this.scenario.steps) {
+			await step();
+		}
+		return this.scenario.current;
 	}
 }
 
@@ -170,12 +243,15 @@ class ExitCodeAssertion extends BaseAssertion {
 	}
 
 	beEqualZero() {
-		if (this.negative) {
-			expect(this.parent.testCase.result.exitCode).not.toEqual(0);
-		} else {
-			expect(this.parent.testCase.result.exitCode).toEqual(0);
-		}
-		return this.parent;
+		const negative = this.negative;
+		return this.parent.addStep(({ result }) => {
+			const output = `stdout:\n${result.stdout}\nstderr:\n${result.stderr}`;
+			if (negative) {
+				expect(result.exitCode, output).not.toEqual(0);
+			} else {
+				expect(result.exitCode, output).toEqual(0);
+			}
+		});
 	}
 }
 
@@ -185,67 +261,62 @@ class DirectoryAssertion extends BaseAssertion {
 	}
 
 	matchSnapshot() {
-		const filePaths = globSync(Path.join(TEMP_PATH, "**", "*.*").split(Path.sep).join("/"));
+		const { tempPath } = this.parent.scenario;
+		return this.parent.addStep(testCase => {
+			const filePaths = Fs.globSync("**/*.*", { cwd: tempPath })
+				.toSorted()
+				.map(path => Path.join(tempPath, path));
 
-		expect(
-			filePaths.map((e) => `${MODELS_PATH_PLACEHOLDER}/${Path.relative(TEMP_PATH, e).split(Path.sep).join("/")}`)
-		).toMatchSnapshot(getSnapshotName(this.parent.testCase, "File structure"));
-
-		for (const filePath of filePaths) {
-			const file = Fs.readFileSync(filePath, "utf8");
-			expect(file).toMatchSnapshot(
-				getSnapshotName(
-					this.parent.testCase,
-					`File ${MODELS_PATH_PLACEHOLDER}/${Path.relative(TEMP_PATH, filePath).split(Path.sep).join("/")}`
-				)
+			expect(filePaths.map(e => toModelsPath(tempPath, e))).toMatchSnapshot(
+				getSnapshotName(testCase, "File structure")
 			);
-		}
 
-		return this.parent;
+			for (const filePath of filePaths) {
+				const file = Fs.readFileSync(filePath, "utf8");
+				expect(file).toMatchSnapshot(
+					getSnapshotName(testCase, `File ${toModelsPath(tempPath, filePath)}`)
+				);
+			}
+		});
 	}
 }
 
-export class StdoutAssertion extends BaseAssertion {
-	private readonly stdout: string;
-
-	constructor(private parent: MainAssertion) {
+class OutputAssertion extends BaseAssertion {
+	constructor(
+		private parent: MainAssertion,
+		private stream: "stdout" | "stderr",
+		private snapshotName: string
+	) {
 		super();
-		this.stdout = normalizeOutput(this.parent.testCase.result.stdout as string);
+	}
+
+	private read(testCase: TestCase) {
+		return normalizeOutput(testCase.result[this.stream], this.parent.scenario.tempPath);
 	}
 
 	matchSnapshot() {
-		expect(this.stdout).toMatchSnapshot(getSnapshotName(this.parent.testCase, "Standard output"));
-		return this.parent;
+		return this.parent.addStep(testCase => {
+			expect(this.read(testCase)).toMatchSnapshot(getSnapshotName(testCase, this.snapshotName));
+		});
 	}
 
 	match(matcher: string | RegExp) {
-		expect(this.stdout).toMatch(matcher);
-		return this.parent;
+		return this.parent.addStep(testCase => {
+			expect(this.read(testCase)).toMatch(matcher);
+		});
 	}
 }
 
-export class StderrAssertion extends BaseAssertion {
-	private readonly stderr: string;
-	constructor(private parent: MainAssertion) {
-		super();
-		this.stderr = normalizeOutput(this.parent.testCase.result.stderr as string);
-	}
-
-	matchSnapshot() {
-		expect(this.stderr).toMatchSnapshot(getSnapshotName(this.parent.testCase, "Standard error"));
-		return this.parent;
-	}
-
-	match(matcher: string | RegExp) {
-		expect(this.stderr).toMatch(matcher);
-		return this.parent;
-	}
+function toModelsPath(tempPath: string, filePath: string) {
+	return `${MODELS_PATH_PLACEHOLDER}/${Path.relative(tempPath, filePath).split(Path.sep).join("/")}`;
 }
 
 function getSnapshotName(testCase: TestCase, targetSnapshot: string) {
 	const header = "-".repeat(10) + "Test case" + "-".repeat(10);
 	// Normalize cwd path for cross-platform consistency
-	const normalizedCwd = testCase.cwd ? normalizePath(replaceAll(testCase.cwd, process.cwd(), TEST_DIR)) : undefined;
+	const normalizedCwd = testCase.cwd
+		? normalizePath(replaceAll(testCase.cwd, ROOT_CWD, TEST_DIR))
+		: undefined;
 	return [
 		"",
 		header,
@@ -259,7 +330,7 @@ function getSnapshotName(testCase: TestCase, targetSnapshot: string) {
 		targetSnapshot,
 		""
 	]
-		.filter((item) => item !== undefined)
+		.filter(item => item !== undefined)
 		.join("\n");
 }
 
@@ -279,14 +350,15 @@ const normalizePath = (str: string) => {
  * Normalize output for cross-platform snapshot matching:
  * 1. Replace cwd with TEST_DIR placeholder
  * 2. Convert Windows backslashes to forward slashes in paths
+ * 3. Drop the per-test temp folder so paths read as `target/temp/...`
  */
-const normalizeOutput = (str: string) => {
+const normalizeOutput = (str: string, tempPath: string) => {
 	// Replace cwd (with both forward and backslash variants)
-	let result = replaceAll(str, process.cwd(), TEST_DIR);
-	result = replaceAll(result, process.cwd().split(Path.sep).join("/"), TEST_DIR);
+	let result = replaceAll(str, ROOT_CWD, TEST_DIR);
+	result = replaceAll(result, ROOT_CWD.split(Path.sep).join("/"), TEST_DIR);
 
 	// Normalize all backslashes to forward slashes
 	result = normalizePath(result);
 
-	return result;
+	return replaceAll(result, `temp/${Path.basename(tempPath)}`, "temp");
 };

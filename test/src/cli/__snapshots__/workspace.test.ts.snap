@@ -65,8 +65,8 @@ Snapshot:
 File structure
  1`] = `
 [
-  "<models-dir>/workspace/with-extract-to-model.json",
   "<models-dir>/workspace/extracted-model.json",
+  "<models-dir>/workspace/with-extract-to-model.json",
 ]
 `;
 
@@ -409,18 +409,18 @@ Snapshot:
 File structure
  1`] = `
 [
-  "<models-dir>/workspace/with-nested-embedded-data.json",
-  "<models-dir>/workspace/with-extract-to-model.json",
-  "<models-dir>/workspace/with-embedded-data.json",
-  "<models-dir>/workspace/with-embedded-data-duplicate.json",
-  "<models-dir>/workspace/with-duplicate-embedded-data.json",
-  "<models-dir>/workspace/with-data-to-replace.json",
-  "<models-dir>/workspace/no-embedded-data.json",
-  "<models-dir>/workspace/extracted-model.json",
-  "<models-dir>/workspace/existing-data.bin",
-  "<models-dir>/workspace/models/nested/other-model-type.json",
-  "<models-dir>/workspace/models/nested/other-model-type-delete.json",
   "<models-dir>/workspace/data/nested/other-existing-data.bin",
+  "<models-dir>/workspace/existing-data.bin",
+  "<models-dir>/workspace/extracted-model.json",
+  "<models-dir>/workspace/models/nested/other-model-type-delete.json",
+  "<models-dir>/workspace/models/nested/other-model-type.json",
+  "<models-dir>/workspace/no-embedded-data.json",
+  "<models-dir>/workspace/with-data-to-replace.json",
+  "<models-dir>/workspace/with-duplicate-embedded-data.json",
+  "<models-dir>/workspace/with-embedded-data-duplicate.json",
+  "<models-dir>/workspace/with-embedded-data.json",
+  "<models-dir>/workspace/with-extract-to-model.json",
+  "<models-dir>/workspace/with-nested-embedded-data.json",
 ]
 `;
 
@@ -442,29 +442,29 @@ Workspace: target/temp/workspace
 
 Migrating all asset models in directory target/temp/workspace
 
-Reading target/temp/workspace/with-nested-embedded-data.json
-Migrated model target/temp/workspace/with-nested-embedded-data.json successfully
-
-Reading target/temp/workspace/with-extract-to-model.json
-Migrated model target/temp/workspace/with-extract-to-model.json successfully
-
-Reading target/temp/workspace/with-embedded-data.json
-Migrated model target/temp/workspace/with-embedded-data.json successfully
-
-Reading target/temp/workspace/with-embedded-data-duplicate.json
-Migrated model target/temp/workspace/with-embedded-data-duplicate.json successfully
-
-Reading target/temp/workspace/with-duplicate-embedded-data.json
-Migrated model target/temp/workspace/with-duplicate-embedded-data.json successfully
-
-Reading target/temp/workspace/with-data-to-replace.json
-Migrated model target/temp/workspace/with-data-to-replace.json successfully
+Reading target/temp/workspace/no-embedded-data.json
+Migrated model target/temp/workspace/no-embedded-data.json successfully
 
 Reading target/temp/workspace/to-be-deleted.json
 Migrated model target/temp/workspace/to-be-deleted.json successfully
 
-Reading target/temp/workspace/no-embedded-data.json
-Migrated model target/temp/workspace/no-embedded-data.json successfully
+Reading target/temp/workspace/with-data-to-replace.json
+Migrated model target/temp/workspace/with-data-to-replace.json successfully
+
+Reading target/temp/workspace/with-duplicate-embedded-data.json
+Migrated model target/temp/workspace/with-duplicate-embedded-data.json successfully
+
+Reading target/temp/workspace/with-embedded-data-duplicate.json
+Migrated model target/temp/workspace/with-embedded-data-duplicate.json successfully
+
+Reading target/temp/workspace/with-embedded-data.json
+Migrated model target/temp/workspace/with-embedded-data.json successfully
+
+Reading target/temp/workspace/with-extract-to-model.json
+Migrated model target/temp/workspace/with-extract-to-model.json successfully
+
+Reading target/temp/workspace/with-nested-embedded-data.json
+Migrated model target/temp/workspace/with-nested-embedded-data.json successfully
 
 1/1 model(s) saved to target/temp/workspace
 
@@ -531,8 +531,8 @@ Snapshot:
 File structure
  1`] = `
 [
-  "<models-dir>/workspace/with-nested-embedded-data.json",
   "<models-dir>/workspace/data/nested/other-existing-data.bin",
+  "<models-dir>/workspace/with-nested-embedded-data.json",
 ]
 `;
 
@@ -646,9 +646,9 @@ Snapshot:
 File structure
  1`] = `
 [
-  "<models-dir>/workspace/with-embedded-data.json",
-  "<models-dir>/workspace/with-embedded-data-duplicate.json",
   "<models-dir>/workspace/data_185f8db3.bin",
+  "<models-dir>/workspace/with-embedded-data-duplicate.json",
+  "<models-dir>/workspace/with-embedded-data.json",
 ]
 `;
 
@@ -736,8 +736,8 @@ Snapshot:
 File structure
  1`] = `
 [
-  "<models-dir>/workspace/with-duplicate-embedded-data.json",
   "<models-dir>/workspace/data_185f8db3.bin",
+  "<models-dir>/workspace/with-duplicate-embedded-data.json",
 ]
 `;
 
@@ -823,8 +823,8 @@ Snapshot:
 File structure
  1`] = `
 [
-  "<models-dir>/workspace/with-embedded-data.json",
   "<models-dir>/workspace/existing-data.bin",
+  "<models-dir>/workspace/with-embedded-data.json",
 ]
 `;
 
@@ -1109,8 +1109,8 @@ Snapshot:
 File structure
  1`] = `
 [
-  "<models-dir>/workspace/with-data-to-replace.json",
   "<models-dir>/workspace/models/nested/other-model-type.json",
+  "<models-dir>/workspace/with-data-to-replace.json",
 ]
 `;
 
@@ -1192,8 +1192,8 @@ Snapshot:
 File structure
  1`] = `
 [
-  "<models-dir>/workspace/with-embedded-data.json",
   "<models-dir>/output/data_185f8db3.bin",
+  "<models-dir>/workspace/with-embedded-data.json",
 ]
 `;
 
@@ -1276,8 +1276,8 @@ Snapshot:
 File structure
  1`] = `
 [
-  "<models-dir>/workspace/with-embedded-data.json",
   "<models-dir>/workspace/data_185f8db3.bin",
+  "<models-dir>/workspace/with-embedded-data.json",
 ]
 `;
 
@@ -1360,8 +1360,8 @@ Snapshot:
 File structure
  1`] = `
 [
-  "<models-dir>/workspace/with-embedded-data.json",
   "<models-dir>/workspace/data_185f8db3.bin",
+  "<models-dir>/workspace/with-embedded-data.json",
 ]
 `;
 

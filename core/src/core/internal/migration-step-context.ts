@@ -1,34 +1,6 @@
-/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import { isModelInstance } from "@com.mgmtp.a12.base/base-model-api";
 
@@ -80,29 +52,31 @@ export function createMigrationStepContext(params: {
 		userConfig,
 
 		// ── Find (lightweight) ──
-		findModel: (id) => findModelById(workspace, id),
-		findResource: (path) => findResourceByPath(workspace, path),
+		findModel: id => findModelById(workspace, id),
+		findResource: path => findResourceByPath(workspace, path),
 
 		// ── Resolve (delegates to workspace callbacks) ──
-		resolveModel: (model) => {
+		resolveModel: model => {
 			if (!workspace?.resolveModel) {
 				logger.info("resolveModel called but no resolveModel callback configured on workspace");
 				return undefined;
 			}
 			return workspace.resolveModel(model);
 		},
-		resolveResource: (resource) => {
+		resolveResource: resource => {
 			if (!workspace?.resolveResource) {
-				logger.info("resolveResource called but no resolveResource callback configured on workspace");
+				logger.info(
+					"resolveResource called but no resolveResource callback configured on workspace"
+				);
 				return undefined;
 			}
 			return workspace.resolveResource(resource);
 		},
 
 		// ── Mutations ──
-		addResource: (input) => addResourceToContext(logger, workspace, sideResources, input),
-		addModel: (input) => addModelToContext(logger, workspace, sideModels, input),
-		deleteCurrentModel: (reason) => {
+		addResource: input => addResourceToContext(logger, workspace, sideResources, input),
+		addModel: input => addModelToContext(logger, workspace, sideModels, input),
+		deleteCurrentModel: reason => {
 			deleted = true;
 			logger.info(`Model marked for deletion${reason ? ": " + reason : ""}`);
 		},
@@ -118,11 +92,13 @@ export function createMigrationStepContext(params: {
 
 	return {
 		context,
-		getOptionalSideResources: () => (sideResources.size > 0 ? [...sideResources.values()] : undefined),
+		getOptionalSideResources: () =>
+			sideResources.size > 0 ? [...sideResources.values()] : undefined,
 		getOptionalSideModels: () => (sideModels.size > 0 ? [...sideModels.values()] : undefined),
 		getOptionalIsDeleted: () => (deleted ? true : undefined),
 		getOptionalDeletedModels: () => (deletedModels.length > 0 ? [...deletedModels] : undefined),
-		getOptionalDeletedResources: () => (deletedResources.length > 0 ? [...deletedResources] : undefined)
+		getOptionalDeletedResources: () =>
+			deletedResources.length > 0 ? [...deletedResources] : undefined
 	};
 }
 
@@ -175,7 +151,7 @@ function addModelToContext(
 		return existingInContext;
 	}
 
-	const existingInWorkspace = workspace?.models.find((m) => m.path === path);
+	const existingInWorkspace = workspace?.models.find(m => m.path === path);
 	if (existingInWorkspace) {
 		logger.info("Updating existing model in workspace: " + path);
 	}
@@ -197,17 +173,23 @@ function deriveModelPath(input: SideResultModelInput): string {
 	return `${model.header.id}.json`;
 }
 
-function findResourceByHash(workspace: Workspace | undefined, hash: string): WorkspaceResource | undefined {
-	return workspace?.resources.find((r) => r.hash === hash);
+function findResourceByHash(
+	workspace: Workspace | undefined,
+	hash: string
+): WorkspaceResource | undefined {
+	return workspace?.resources.find(r => r.hash === hash);
 }
 
-function findResourceByPath(workspace: Workspace | undefined, path: string): WorkspaceResource | undefined {
-	return workspace?.resources.find((r) => r.path === path);
+function findResourceByPath(
+	workspace: Workspace | undefined,
+	path: string
+): WorkspaceResource | undefined {
+	return workspace?.resources.find(r => r.path === path);
 }
 
 function findModelById(workspace: Workspace | undefined, id: string): WorkspaceModel | undefined {
 	if (!workspace?.models) {
 		return undefined;
 	}
-	return workspace.models.find((m) => m.header.id === id);
+	return workspace.models.find(m => m.header.id === id);
 }

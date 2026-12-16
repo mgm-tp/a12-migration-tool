@@ -104,9 +104,9 @@ Snapshot:
 File structure
  1`] = `
 [
-  "<models-dir>/ignore-node-modules/app/tsconfig.test.json",
-  "<models-dir>/ignore-node-modules/app/not-ignore-model.json",
   "<models-dir>/ignore-node-modules/app/node_modules/ignore-model.json",
+  "<models-dir>/ignore-node-modules/app/not-ignore-model.json",
+  "<models-dir>/ignore-node-modules/app/tsconfig.test.json",
 ]
 `;
 

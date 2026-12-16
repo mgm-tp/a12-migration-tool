@@ -40,8 +40,8 @@ The following tools are required in order to build this repository:
 
 | Tool                        | Version |
 | --------------------------- | ------: |
-| [Node](https://nodejs.org/) |  `22.x` |
-| [pnpm](https://pnpm.io/)    |  `11.x` |
+| [Node](https://nodejs.org/) |  `24.x` |
+| [pnpm](https://pnpm.io/)    |  `12.x` |
 
 #### How to Build
 

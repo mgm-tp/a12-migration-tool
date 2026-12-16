@@ -1,2 +1,17 @@
 #!/usr/bin/env node
-import "../lib/cli.js";
+import { readFileSync } from "node:fs";
+
+import Semver from "semver";
+
+// Checked before loading the CLI: on an older Node.js its imports fail before any code runs.
+const manifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf-8"));
+const required = manifest.engines?.node;
+if (required !== undefined && !Semver.satisfies(process.version, required)) {
+	process.stderr.write(
+		`${manifest.name} requires Node.js ${required}, but the current version is ` +
+			`${process.version}. Please upgrade Node.js.\n`
+	);
+	process.exit(1);
+}
+
+await import("../lib/cli.js");

@@ -1,34 +1,6 @@
-/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import type { ErrorObject } from "ajv";
 
@@ -62,7 +34,7 @@ export class MigrationResultAccumulator {
 	}
 
 	private count(type: MigrationResultType): number {
-		return this.results.filter((result) => result.type === type).length;
+		return this.results.filter(result => result.type === type).length;
 	}
 }
 
@@ -91,7 +63,8 @@ export class InternalMigrationResult {
 			deletedResources
 		);
 	public static readonly Skip = (message: string) => new InternalMigrationResult("skip", message);
-	public static readonly Ignore = (message: string) => new InternalMigrationResult("ignore", message);
+	public static readonly Ignore = (message: string) =>
+		new InternalMigrationResult("ignore", message);
 	public static readonly Error = (message: string, details?: string | ErrorMessagePayload) =>
 		new InternalMigrationResult("error", message, details);
 
@@ -119,7 +92,11 @@ export class InternalMigrationResult {
 		return createDefaultMessageResolver().resolve(this, modelLabel);
 	}
 
-	logTo(logger: Logger, messageResolver = createDefaultMessageResolver(), modelLabel = ""): InternalMigrationResult {
+	logTo(
+		logger: Logger,
+		messageResolver = createDefaultMessageResolver(),
+		modelLabel = ""
+	): InternalMigrationResult {
 		const message = messageResolver.resolve(this, modelLabel);
 		if (this.type === "error") {
 			logger.error(`ERROR: ${message}`);
